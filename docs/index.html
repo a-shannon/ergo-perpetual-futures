@@ -41,18 +41,18 @@
   <div class="wrap">
     <div class="badges">
       <span class="badge">Ergo Sigma v6 (treeVersion = 3)</span>
-      <span class="badge green">2 / 2 Byte-for-Byte Verified on ergo-6.0.3.jar</span>
+      <span class="badge green">2 / 2 Hardened on sigma-state 6.0.3 (0 AST Errors)</span>
       <span class="badge">Zero Bad Debt · Continuous Block Funding · 0-Sig Options · MIT</span>
     </div>
     <h1>Ergo Perpetual Futures &amp; Cash-Settled European Options</h1>
     <p class="sub">
-      Drag the live oracle price slider to inspect exact mark-to-market 5× Long/Short PnL, continuous block-height funding, permissionless 0-sig liquidation thresholds (<code>604 B</code>), and 0-sig European Call/Put option settlement (<code>529 B</code>)!
+      Drag the live oracle price slider to inspect overflow-free <code>BigInt</code> 5× Long/Short PnL, continuous block-height funding, permissionless 0-sig liquidation thresholds (<code>974 B</code>), and 0-sig European Call/Put option settlement (<code>709 B</code>)!
     </p>
     <div class="metrics">
-      <div class="metric"><div class="k">PerpetualMarginPosition</div><div class="v">604 B · 0.07%</div><div class="s">Exact BigInt PnL − block funding</div></div>
-      <div class="metric"><div class="k">0-Sig Crash Liquidation</div><div class="v">261 cost (0.03%)</div><div class="s">0 B proof · LP protected w/ 0 bad debt</div></div>
-      <div class="metric"><div class="k">InverseVolatilityVault</div><div class="v">529 B · 0.02%</div><div class="s">0-sig European Call/Put settlement</div></div>
-      <div class="metric"><div class="k">OTM Expiry Return</div><div class="v">181 cost (0.02%)</div><div class="s">100% principal back to Option Writer</div></div>
+      <div class="metric"><div class="k">PerpetualMarginPosition</div><div class="v">974 B · 0.10%</div><div class="s">Full BigInt PnL + 60-blk fresh oracle</div></div>
+      <div class="metric"><div class="k">0-Sig Crash Liquidation</div><div class="v">390 cost (0.04%)</div><div class="s">0 B proof · LP protected w/ 0 bad debt</div></div>
+      <div class="metric"><div class="k">InverseVolatilityVault</div><div class="v">709 B · 0.03%</div><div class="s">0-sig European Call/Put settlement</div></div>
+      <div class="metric"><div class="k">OTM Expiry Return</div><div class="v">267 cost (0.03%)</div><div class="s">100% principal back to Option Writer</div></div>
     </div>
   </div>
 </header>
@@ -111,7 +111,7 @@ function calcPerp() {
     `Status: <b style="color:${liq ? '#fca5a5' : '#86efac'}">${liq ? 'LIQUIDATABLE (0-SIG KEEPER MODE=1L!)' : 'HEALTHY (VOLUNTARY CLOSE MODE=0L)'}</b><br>` +
     `Mark-to-Market PnL: <b>${rawPnl >= 0 ? '+' : ''}${rawPnl.toFixed(3)} ERG</b> · Block Funding: <b>-${funding.toFixed(3)} ERG</b><br>` +
     `Trader Equity: <b>${liq ? '0.000 ERG (Liquidated)' : eq.toFixed(3) + ' ERG'}</b> · LP Returned: <b>${(liq ? 49.498 : (vault - eq - 0.002)).toFixed(3)} ERG</b><br>` +
-    `Measured BlockCost: <b>${liq ? '261 (0.03%, 0 B proof)' : '705 (0.07%)'}</b>`;
+    `Measured BlockCost: <b>${liq ? '390 (0.04%, 0 B proof)' : '953 (0.10%)'}</b>`;
 }
 function calcOpt() {
   const isCall = Number(document.getElementById('oType').value) === 1;
@@ -126,7 +126,7 @@ function calcOpt() {
     `Moneyness: <b style="color:${payoff > 0 ? '#86efac' : '#7dd3fc'}">${payoff > 0 ? 'IN-THE-MONEY (ITM)' : 'OUT-OF-THE-MONEY (OTM)'}</b><br>` +
     `Buyer Intrinsic Payoff (OUTPUTS(0)): <b>${payoff.toFixed(3)} ERG</b><br>` +
     `Writer Returned Principal: <b>${Math.max(0, writer).toFixed(3)} ERG</b><br>` +
-    `0-Sig Settlement Cost: <b>${payoff > 0 ? '242 (0.02%)' : '181 (0.02%)'} · Proof = 0 B</b>`;
+    `0-Sig Settlement Cost: <b>${payoff > 0 ? '320 (0.03%)' : '267 (0.03%)'} · Proof = 0 B</b>`;
 }
 calcPerp();
 calcOpt();
